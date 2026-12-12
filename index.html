@@ -1,23 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronic Boarding Pass</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  background: #eef2f7;
+  font-family: Arial, sans-serif;
+  color: #14243b;
+}
+
+.page {
+  max-width: 900px;
+  margin: auto;
+}
+
+.ticket {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px #0002;
+}
+
+.header {
+  background: #c92335;
+  color: white;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+}
+
+.left {
+  padding: 30px;
+}
+
+.right {
+  padding: 25px;
+  border-left: 2px dashed #ccc;
+  background: #fafbfd;
+}
+
+.label {
+  color: #687386;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.passenger {
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding: 25px 0;
+}
+
+.city strong {
+  display: block;
+  font-size: 30px;
+}
+
+.plane {
+  font-size: 30px;
+  color: #c92335;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.value {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.detail {
+  margin-bottom: 20px;
+}
+
+.barcode {
+  height: 50px;
+  background: repeating-linear-gradient(
+    90deg,
+    #14243b 0 3px,
+    white 3px 6px
+  );
+}
+
+.footer {
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  text-align: center;
+  color: gray;
+}
+
+button {
+  display: block;
+  margin: 20px auto;
+  padding: 13px 25px;
+  background: #14243b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media(max-width: 600px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .right {
+    border-left: none;
+    border-top: 2px dashed #ccc;
+  }
+
+  .details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media print {
+  button {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .ticket {
+    box-shadow: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <main class="pass-wrapper">
-        <!-- تأكد أن مسار الصورة هنا يطابق اسم ومكان صورتك داخل مجلد المشروع -->
-        <img
-            src="WhatsApp Image 2026-12-12 at 10.03.54 PM.jpeg"
-            alt="SALFORD Airlines Boarding Pass"
-        >
-    </main>
+<div class="page">
+
+<div class="ticket">
+
+<header class="header">
+  <h1>BOARDING PASS</h1>
+  <strong>AIRLINE</strong>
+</header>
+
+<div class="main">
+
+<section class="left">
+
+<div class="label">PASSENGER NAME</div>
+<div class="passenger">Hossam Mahmoud</div>
+
+<div class="route">
+
+<div class="city">
+  <div class="label">FROM</div>
+  <strong>HRG</strong>
+  Hurghada
+</div>
+
+<div class="plane">✈</div>
+
+<div class="city">
+  <div class="label">TO</div>
+  <strong>GER</strong>
+  Germany
+</div>
+
+</div>
+
+<div class="details">
+
+<div>
+  <div class="label">FLIGHT</div>
+  <div class="value">3H</div>
+</div>
+
+<div>
+  <div class="label">DATE</div>
+  <div class="value">20 JAN 2027</div>
+</div>
+
+<div>
+  <div class="label">SEAT</div>
+  <div class="value">6</div>
+</div>
+
+<div>
+  <div class="label">BOARDING TIME</div>
+  <div class="value">08:00 PM</div>
+</div>
+
+</div>
+</section>
+
+<aside class="right">
+
+<div class="detail">
+  <div class="label">PASSENGER</div>
+  <div class="value">Hossam Mahmoud</div>
+</div>
+
+<div class="detail">
+  <div class="label">FLIGHT NUMBER</div>
+  <div class="value">3H</div>
+</div>
+
+<div class="detail">
+  <div class="label">SEAT</div>
+  <div class="value">6</div>
+</div>
+
+<div class="detail">
+  <div class="label">BOARDING</div>
+  <div class="value">08:00 PM</div>
+</div>
+
+<div class="barcode"></div>
+
+</aside>
+</div>
+
+<div class="footer">
+  SAMPLE – NOT VALID FOR TRAVEL
+</div>
+
+</div>
+
+<button onclick="window.print()">
+  Print / Save as PDF
+</button>
+
+</div>
 
 </body>
-
 </html>
